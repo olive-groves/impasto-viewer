@@ -4,7 +4,7 @@ import type { SvelteMap } from 'svelte/reactivity';
 import type { AnyLayerSpec, MapLibreSyncedLayer, MapLibreSyncedSurface, SyncedMapLibreLayerKey, SyncedMapLibreSurfaceKey } from './synced-layer.svelte';
 import type { SyncedTerraDrawModeManager } from './v0.8/synced-terra-draw.svelte';
 import type { ViewKey, MultiView, SingleView } from './v0.8/views.svelte';
-import type { OrderedSvelteMap } from './utils.svelte';
+import type OrderedSvelteMap from './utils/ordered-svelte-map.svelte';
 
 export const [getSourceManagerContext, setSourceManagerContext] = createContext<SourceManager>();
 export const [getSyncedMapLibreLayersContext, setSyncedMapLibreLayersContext] = createContext<SvelteMap<SyncedMapLibreLayerKey, MapLibreSyncedLayer<AnyLayerSpec>>>();

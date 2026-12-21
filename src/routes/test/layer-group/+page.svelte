@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { OrderedSvelteMap } from "$lib/utils.svelte";
+  import OrderedSvelteMap from "$lib/utils/ordered-svelte-map.svelte";
   import { SourceManager } from "$lib/source-manager.svelte";
 
   import { SvelteMap } from 'svelte/reactivity';

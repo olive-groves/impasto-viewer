@@ -21,9 +21,9 @@
 
   import type { FeatureId } from '$lib/v0.8/geojson-utils';
   import type { GeoJSONStoreFeatures } from "terra-draw";
-  import { fetchTilesetCoordinatesNeighborhoods, type TilesetCoordinate } from "./utils-tileset";
-  import { sample2x2Neighborhood } from "./utils-image";
-  import { linspace } from "$lib/Mathematics.svelte";
+  import { fetchTilesetCoordinatesNeighborhoods, type TilesetCoordinate } from "../utils/tileset";
+  import { sample2x2Neighborhood } from "../utils/image";
+  import { linspace } from "$lib/utils/mathematics";
 
   let {
     multiView,

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { SourceManager } from "$lib/source-manager.svelte";
-  import { sample2x2Neighborhood } from "$lib/v0.8/utils-image";
-  import { fetchTilesetCoordinatesNeighborhoods } from "$lib/v0.8/utils-tileset";
-  import type { TilesetCoordinate } from "$lib/v0.8/utils-tileset";
+  import { sample2x2Neighborhood } from "$lib/utils/image";
+  import { fetchTilesetCoordinatesNeighborhoods } from "$lib/utils/tileset";
+  import type { TilesetCoordinate } from "$lib/utils/tileset";
   import { onMount } from "svelte";
 
   const sourceManager = new SourceManager();

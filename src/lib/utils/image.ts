@@ -1,4 +1,4 @@
-import { bilinearInterpolate } from "$lib/Mathematics.svelte";
+import { bilinearInterpolate } from "$lib/utils/mathematics";
 
 // 2D array of pixels, indexed [row][col] / [y][x]
 export type ImageValue = number[];

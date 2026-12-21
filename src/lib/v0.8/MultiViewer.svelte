@@ -18,7 +18,7 @@
   } from "$lib/shared-context.svelte";
   import { SourceManager, type SourceKey } from '$lib/source-manager.svelte';
   import { MapLibreSyncedLayer, type AnyLayerSpec, type OverrideMapLibreLayerKey, type SyncedMapLibreLayerKey } from '$lib/synced-layer.svelte';
-  import { mergeDeep } from '$lib/utils';
+  import mergeDeep from '$lib/utils/merge-deep';
   const sourceManager = getSourceManagerContext();
   const viewManager = getViewManagerContext();
   const syncedMapLibreLayers = getSyncedMapLibreLayersContext();

@@ -1,21 +1,8 @@
 import { untrack } from "svelte";
-import { getLargestLessThanOrEqualTo, ScientificNumber } from "./Mathematics.svelte";
-import type { MetricUnit } from "./Mathematics.svelte";
-import type { Getter, NonEmptyArray } from "./utils";
+import { getLargestLessThanOrEqualTo, ScientificNumber } from "./utils/mathematics";
+import type { MetricUnit } from "./utils/mathematics";
 
-// max length in pixels (length max pixels)
-//  get real-world max length in meters (length max meters)
-
-    // max length (num)
-    //  get floored to largest within-decade (floored)
-    //      getLargestLessThanOrEqualToFromSorted(withinDecade, max.significand)
-
-    // within-decade (num)
-    //  get lowest integer representation amongst units, and its unit
-
-// real-world length in meters (length meters)
-//  get length in pixels (length pixels)
-
+type NonEmptyArray<T> = [T, ...T[]];
 
 // I want a scale bar pixel length max 110px
 // I want increments of 1, 2, 5
@@ -32,7 +19,7 @@ import type { Getter, NonEmptyArray } from "./utils";
 
 class ScaleBarBase {
     #lengthMaxValue = $state(0);
-    #lengthMaxGet?: Getter<number>
+    #lengthMaxGet?: () => number
 
     readonly lengthMax = $derived.by(() => {
         const getter = this.#lengthMaxGet;
@@ -59,9 +46,9 @@ class ScaleBarBase {
         }
         return new ScientificNumber(significand, exponent)
     });
-    readonly length = $derived(this.lengthSci.significand * 10 ** this.lengthSci.exponent) 
+    readonly length = $derived(this.lengthSci.significand * 10 ** this.lengthSci.exponent)
 
-    constructor(lengthMax?: number | Getter<number>, withinDecade?: NonEmptyArray<number>) {        
+    constructor(lengthMax?: number | (() => number), withinDecade?: NonEmptyArray<number>) {
         if (typeof lengthMax === 'function') {
             this.#lengthMaxGet = lengthMax;
         } else if (typeof lengthMax === 'number') {
@@ -116,7 +103,7 @@ export class ScaleBarDisplay extends ScaleBarBase {
     })
 
     constructor(
-        lengthMax?: number | Getter<number>,
+        lengthMax?: number | (() => number),
         withinDecade?: NonEmptyArray<number>,
         units?: MetricUnit[],
         preferredMinimumMagnitiude?: number,

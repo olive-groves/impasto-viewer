@@ -3,7 +3,7 @@
   import { flip } from "svelte/animate";
   import { slide, fly } from "svelte/transition";
 
-  import { OrderedSvelteMap } from "$lib/utils.svelte";
+  import OrderedSvelteMap from "$lib/utils/ordered-svelte-map.svelte";
 
   class Value {
     id = crypto.randomUUID();

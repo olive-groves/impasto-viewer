@@ -4,7 +4,7 @@ import type {
   SyncedMapLibreSurfaceKey,
   OverrideMapLibreSurfaceKey,
 } from "$lib/synced-layer.svelte";
-import { OrderedSvelteMap } from "$lib/utils.svelte";
+import OrderedSvelteMap from "$lib/utils/ordered-svelte-map.svelte";
 import type { WindowState } from "$lib/v0.8/viewer-window";
 import type { LngLat } from "maplibre-gl";
 

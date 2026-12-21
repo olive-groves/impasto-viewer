@@ -1,6 +1,3 @@
-export type Getter<T> = () => T;
-export type NonEmptyArray<T> = [T, ...T[]];
-
 /** https://stackoverflow.com/a/48218209/20921535
   * Performs a deep merge of objects and returns new object. Does not modify
   * objects (immutable) and merges arrays via concatenation.
@@ -8,8 +5,8 @@ export type NonEmptyArray<T> = [T, ...T[]];
   * @param {...object} objects - Objects to merge
   * @returns {object} New object with merged key/values
 */
-export function mergeDeep(...objects: Record<string, any>[]) {
-  const isObject = obj => obj && typeof obj === 'object';
+export default function mergeDeep(...objects: Record<string, any>[]) {
+  const isObject = (obj: unknown) => obj && typeof obj === 'object';
 
   return objects.reduce((prev, obj) => {
     Object.keys(obj).forEach(key => {

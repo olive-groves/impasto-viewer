@@ -6,7 +6,7 @@
   import AutogrowTextArea from './AutogrowTextArea.svelte';
   import ClickToRevealButton from './ClickToRevealButton.svelte';
   import { PROCESSES_AND_TECHNIQUES_AS_EFFECT, TAG_MAP, TAG_CHROMA_HUE } from './feature-utils.svelte';
-  import { getFriendlyLocalDateTime } from './utils-ui';
+  import { getFriendlyLocalDateTime } from '../utils/date-time';
   import type { SourceManager } from '$lib/source-manager.svelte';
   import { Plot, Line } from 'svelteplot';
 

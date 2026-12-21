@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { OrderedSvelteMap } from "$lib/utils.svelte";
+  import OrderedSvelteMap from "$lib/utils/ordered-svelte-map.svelte";
 
   import { SvelteMap } from 'svelte/reactivity';
   import { PMTilesTileset, MapLibreSourceSpecAdapter, RemotePMTilesTileset } from '$lib/sources';

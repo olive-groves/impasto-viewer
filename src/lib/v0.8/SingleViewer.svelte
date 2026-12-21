@@ -17,7 +17,7 @@
   const syncedMapLibreSurfaces = getSyncedMapLibreSurfacesContext();
   const syncedTerraDrawModeManager = getSyncedTerraDrawModeManagerContext();
 
-  import { mergeDeep } from '$lib/utils';
+  import mergeDeep from '$lib/utils/merge-deep';
   import { ColorRelief } from '$lib/ColorRelief.svelte';
   import Colorbar from '$lib/Colorbar.svelte';
   import ScaleBar from '$lib/ScaleBar.svelte';

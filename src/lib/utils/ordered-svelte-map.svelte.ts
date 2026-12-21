@@ -1,6 +1,6 @@
 import { SvelteMap } from "svelte/reactivity";
 
-export class OrderedSvelteMap<K extends string, V = any> {
+export default class OrderedSvelteMap<K extends string, V = any> {
   map: SvelteMap<K, V> = new SvelteMap();
   order: K[] = $state([]);
   // Whether to reorder the key in place upon add and move, allowing tab focus to be retained* in #each blocks.

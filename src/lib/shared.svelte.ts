@@ -5,7 +5,7 @@ import type { SingleView, ViewKey } from "./v0.8/views.svelte";
 import { MultiView } from "./v0.8/views.svelte";
 import { modeFactory } from "./v0.8/synced-terra-draw-mode-factory.svelte";
 import { SyncedTerraDraw, SyncedTerraDrawModeManager } from "./v0.8/synced-terra-draw.svelte";
-import { OrderedSvelteMap } from "./utils.svelte";
+import OrderedSvelteMap from "./utils/ordered-svelte-map.svelte";
 
 // All the sources
 export const sourceManager = new SourceManager();

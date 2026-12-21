@@ -2,8 +2,8 @@
  * Quadtree tileset utilities
  */
 
-import { decodeImageDataFromBuffer, getImageXYNeighborhood } from "./utils-image";
-import type { ImageCoordinate, ImageNeighborhood } from "./utils-image";
+import { decodeImageDataFromBuffer, getImageXYNeighborhood } from "./image";
+import type { ImageCoordinate, ImageNeighborhood } from "./image";
 
 export type TilesetCoordinate = { x: number, y: number };
 

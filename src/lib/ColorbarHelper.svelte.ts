@@ -1,8 +1,8 @@
 import { untrack } from "svelte";
-import { getLargestLessThanOrEqualTo, ScientificNumber, getSmallestGreaterThanOrEqualTo, pyrange } from "./Mathematics.svelte";
-import type { MetricUnit } from "./Mathematics.svelte";
-import type { Getter, NonEmptyArray } from "./utils";
+import { getLargestLessThanOrEqualTo, ScientificNumber, getSmallestGreaterThanOrEqualTo, pyrange } from "./utils/mathematics";
+import type { MetricUnit } from "./utils/mathematics";
 
+type NonEmptyArray<T> = [T, ...T[]];
 
 // Unitless class that, given an axis min, axis max, and maximum number of ticks, gives you ticks and their interval
 export class AxisBase {
@@ -10,9 +10,9 @@ export class AxisBase {
     #maxValue = $state(10);
     #nMaxValue = $state(11);  // TODO: nMax = 1 fails, sometimes, but this could be an implementation (flexbox) thing
 
-    #minGet?: Getter<number>
-    #maxGet?: Getter<number>
-    #nMaxGet?: Getter<number>
+    #minGet?: () => number
+    #maxGet?: () => number
+    #nMaxGet?: () => number
 
     readonly min = $derived.by(() => {
         const getter = this.#minGet;
@@ -69,11 +69,11 @@ export class AxisBase {
     )
 
     constructor(
-        min?: number | Getter<number>,
-        max?: number | Getter<number>,
-        nMax?: number | Getter<number>,
+        min?: number | (() => number),
+        max?: number | (() => number),
+        nMax?: number | (() => number),
         withinDecade?: NonEmptyArray<number>,
-    ) {        
+    ) {
         if (typeof min === 'function') {
             this.#minGet = min;
         } else if (typeof min === 'number') {
@@ -145,13 +145,13 @@ export class AxisDisplay extends AxisBase {
     })
 
     constructor(
-        min?: number | Getter<number>,
-        max?: number | Getter<number>,
-        nMax?: number | Getter<number>,
+        min?: number | (() => number),
+        max?: number | (() => number),
+        nMax?: number | (() => number),
         withinDecade?: NonEmptyArray<number>,
         units?: MetricUnit[],
         preferredMinimumMagnitiude?: number,
-    ) {  
+    ) {
         super(min, max, nMax, withinDecade);
         this.#units = (units ?? this.#units).sort((a, b) => a.exponent - b.exponent);
         this.#preferredMinimumMagnitiude = preferredMinimumMagnitiude ?? this.#preferredMinimumMagnitiude;
