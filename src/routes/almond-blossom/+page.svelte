@@ -1,11 +1,11 @@
 <script lang="ts">
   import { fade, scale } from 'svelte/transition';
-  import hillshadeIconEnabled from '$lib/hillshade-enabled.svg'
-  import hillshadeIconDisabled from '$lib/hillshade-disabled.svg'
-  import rgbIconEnabled from '$lib/rgb-enabled.svg'
-  import rgbIconDisabled from '$lib/rgb-disabled.svg'
-  import blenderIconEnabled from '$lib/blender-enabled.svg'
-  import blenderIconDisabled from '$lib/blender-disabled.svg'
+  import hillshadeIconEnabled from '$lib/assets/hillshade-enabled.svg'
+  import hillshadeIconDisabled from '$lib/assets/hillshade-disabled.svg'
+  import rgbIconEnabled from '$lib/assets/rgb-enabled.svg'
+  import rgbIconDisabled from '$lib/assets/rgb-disabled.svg'
+  import blenderIconEnabled from '$lib/assets/blender-enabled.svg'
+  import blenderIconDisabled from '$lib/assets/blender-disabled.svg'
   import {
     MapLibre,
     RasterTileSource,
