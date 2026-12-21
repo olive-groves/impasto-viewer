@@ -3,9 +3,9 @@
   import { Tween } from 'svelte/motion';
 
   import { PMTilesProtocol } from '@svelte-maplibre-gl/pmtiles';
-  import Select from '$lib/Select.svelte';
-  import Viewer from '$lib/Viewer.svelte';
-  import { ViewerData } from '$lib/ViewerClasses.svelte';
+  import Select from '$lib/v0.7/Select.svelte';
+  import Viewer from '$lib/v0.7/Viewer.svelte';
+  import { ViewerData } from '$lib/v0.7/ViewerClasses.svelte';
 
   let n = $state(1);  // n viewers
 

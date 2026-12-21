@@ -20,12 +20,12 @@
   import { type CameraOptions } from 'maplibre-gl';
 
   import { ViewerData } from './ViewerClasses.svelte';
-  import DualRangeInput from './DualRangeInput.svelte';
-  import { ColorRelief, COLORMAPS } from './ColorRelief.svelte.js';
+  import DualRangeInput from '../DualRangeInput.svelte';
+  import { ColorRelief, COLORMAPS } from '../ColorRelief.svelte.js';
 
   import Minimap from '$lib/mapboxgl-minimap.js';
-  import ScaleBar from './ScaleBar.svelte';
-  import Colorbar from './Colorbar.svelte';
+  import ScaleBar from '../ScaleBar.svelte';
+  import Colorbar from '../Colorbar.svelte';
 
   const myUnderzoom = new Underzoom(maplibregl, {extendPan: 1.0});
   // function identityTransformConstrain(lngLat, zoom) {
@@ -162,6 +162,7 @@
       accent_opacity: 1.0,
       highlight_opacity: 1.0,
       interval: 1,
+      method: 'standard',
     },
     "hillshade-background": {
       visibility: false,
@@ -563,12 +564,25 @@
               layout={{
                 'visibility': controls.hillshade.visibility ? 'visible' : 'none',
               }}
+              // paint={{
+              //   'hillshade-illumination-anchor': 'map',
+              //   'resampling': 'nearest',
+              //   'hillshade-exaggeration': controls.hillshade.exaggeration,
+              //   'hillshade-method': 'multidirectional',
+              //   'hillshade-highlight-color': ['#fff', '#fff'],
+              //   'hillshade-shadow-color': ['#000', '#00000000'],
+              //   // 'hillshade-illumination-direction': [270, 315, 0, 45],
+              //   'hillshade-illumination-altitude': [20, (mapProps?.pitch  ?? 0) / 1.8],
+              //   // 'hillshade-illumination-altitude': [mapProps.pitch],
+              //   'hillshade-illumination-direction': [controls.hillshade.angle, (mapProps?.bearing ?? 315)],
+              // }}
               paint={{
                 'resampling': 'nearest',
                 'hillshade-exaggeration': controls.hillshade.exaggeration,
                 'hillshade-shadow-color': `rgba(0, 0, 0, ${controls.hillshade.shadow_opacity})`,
                 'hillshade-accent-color': `rgba(0, 0, 0, ${controls.hillshade.accent_opacity})`,
                 'hillshade-highlight-color': `rgba(255, 255, 255, ${controls.hillshade.highlight_opacity})`,
+                'hillshade-method': controls.hillshade.method,
                 // 'hillshade-shadow-color': `hsla(0, 0%, ${100*(controls['hillshade-background'].lightness * controls.hillshade.shadow_opacity)}%, 1.0)`,
                 // 'hillshade-accent-color': `hsla(0, 0%, ${100*(controls['hillshade-background'].lightness * controls.hillshade.accent_opacity)}%, 1.0)`,
                 // 'hillshade-highlight-color': `hsla(0, 0%, ${100*(controls['hillshade-background'].lightness + (1 - controls['hillshade-background'].lightness) * controls.hillshade.highlight_opacity)}%, 1.0)`,
@@ -676,6 +690,14 @@
           <details class={[data?.raster_dem.url ? 'enabled' : 'disabled']} name="hillshade">
             <summary>Hillshade
             </summary>
+              <label>
+                Method
+                <select bind:value={controls.hillshade.method} name="hillshade" id="hillshade-method-select">
+                  {#each ['standard', 'basic', 'igor', 'combined'] as hillshade_method}
+                    <option value={hillshade_method}>{hillshade_method}</option>
+                  {/each}
+                </select>
+              </label>
               <label>
                 <input type="range" min=0 max=360 step=1 bind:value={controls.hillshade.angle} ondblclick={() => controls.hillshade.angle = 335}>
                 Angle ({controls.hillshade.angle.toFixed(0).padStart(3, '0')}°)
