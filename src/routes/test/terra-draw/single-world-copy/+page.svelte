@@ -14,6 +14,15 @@
 
   type FeatureId = string | number;
 
+  function validator(feature, { updateType }) {
+    if (updateType === "finish" || updateType === "commit" || updateType === "provisional") {
+      if (isGeometryOutOfBounds(feature.geometry, terraDrawMaxBounds)) {
+        return { valid: false };
+      }
+    }
+    return { valid: true }
+  }
+
   const defaultSelectFlags = {
     feature: {
       draggable: true,
@@ -37,24 +46,10 @@
       flags: selectFlags,
     }),
     new TerraDrawPointMode({
-      validation: (feature, { updateType }) => {
-        if (updateType === "finish" || updateType === "commit" || updateType === "provisional") {
-          if (isGeometryOutOfBounds(feature.geometry, terraDrawMaxBounds)) {
-            return { valid: false };
-          }
-        }
-        return { valid: true }
-      }
+      validation: validator,
     }),
     new TerraDrawPolygonMode({
-      validation: (feature, { updateType }) => {
-        if (updateType === "finish" || updateType === "commit" || updateType === "provisional") {
-          if (isGeometryOutOfBounds(feature.geometry, terraDrawMaxBounds)) {
-            return { valid: false };
-          }
-        }
-        return { valid: true }
-      }
+      validation: validator,
     }),
   ];
   const modeNames = modes.map((mode) => mode.mode);
