@@ -19,7 +19,6 @@
   import { SourceManager, type SourceKey } from '$lib/source-manager.svelte';
   import { MapLibreSyncedLayer, type AnyLayerSpec, type OverrideMapLibreLayerKey, type SyncedMapLibreLayerKey } from '$lib/synced-layer.svelte';
   import { mergeDeep } from '$lib/utils';
-  import { ColorRelief } from '$lib/ColorRelief.svelte';
   const sourceManager = getSourceManagerContext();
   const viewManager = getViewManagerContext();
   const syncedMapLibreLayers = getSyncedMapLibreLayersContext();
@@ -321,21 +320,15 @@
     } else if (sourceSpec.type === "raster-dem") {
       const layerSpecTypes = ["color-relief", "hillshade"];
 
-      // ———
-      const initColorRelief = new ColorRelief();
-      initColorRelief.setBreakpoints.max = metadata.maximum;
-      initColorRelief.setBreakpoints.high = metadata.maximum;
-      // ———
       return layerSpecTypes.map((layerSpecType) => {
         const initialPaintSpec =
           layerSpecType === "hillshade" ?
           {
             "resampling": "nearest",
             "hillshade-illumination-direction": 270,
-            "hillshade-exaggeration": 0.5,
+            "hillshade-exaggeration": 0.4,
             "hillshade-method": 'standard',
           } :
-          // $state.snapshot(initColorRelief.paint);
           {
             'resampling': 'nearest',
             'color-relief-color': [

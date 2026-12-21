@@ -18,7 +18,6 @@
   import { SvelteMap } from "svelte/reactivity";
   import FeatureList from "./FeatureList.svelte";
   import { syncedMapLibreLayers } from "$lib/shared.svelte";
-  import { ColorRelief } from "$lib/ColorRelief.svelte";
 
   import type { FeatureId } from '$lib/v0.8/geojson-utils';
   import type { GeoJSONStoreFeatures } from "terra-draw";
@@ -211,21 +210,15 @@
     } else if (sourceSpec.type === "raster-dem") {
       const layerSpecTypes = ["color-relief", "hillshade"];
 
-      // ———
-      const initColorRelief = new ColorRelief();
-      initColorRelief.setBreakpoints.max = metadata.maximum;
-      initColorRelief.setBreakpoints.high = metadata.maximum;
-      // ———
       return layerSpecTypes.map((layerSpecType) => {
         const initialPaintSpec =
           layerSpecType === "hillshade" ?
           {
             "resampling": "nearest",
             "hillshade-illumination-direction": 270,
-            "hillshade-exaggeration": 0.5,
+            "hillshade-exaggeration": 0.4,
             "hillshade-method": "standard",
           } :
-          // $state.snapshot(initColorRelief.paint);
           {
             "resampling": "nearest",
             "color-relief-color": [

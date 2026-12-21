@@ -40,9 +40,9 @@ export class ColorRelief {
 	setBreakpoints = $state({
 		low: 20,
 		high: 60,
-		min: 0,
-		max: 100,
-		step: 5,
+		min: 0,  // FIXME: Deprecate?
+		max: 100,  // FIXME: Deprecate?
+		step: 5,  // FIXME: Deprecate?
 	});
 
 	#colorReliefColorLayerBreakpoints = $derived.by(() => {
