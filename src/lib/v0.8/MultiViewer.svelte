@@ -326,8 +326,8 @@
           {
             "resampling": "nearest",
             "hillshade-illumination-direction": 270,
-            "hillshade-exaggeration": 0.4,
-            "hillshade-method": 'standard',
+            "hillshade-exaggeration": 0.25,
+            "hillshade-method": "basic",
           } :
           {
             'resampling': 'nearest',

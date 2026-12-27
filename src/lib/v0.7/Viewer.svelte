@@ -157,12 +157,12 @@
     hillshade: {
       visibility: true,
       angle: 315,
-      exaggeration: 0.7,
+      exaggeration: 0.25,
       shadow_opacity: 1.0,
       accent_opacity: 1.0,
       highlight_opacity: 1.0,
       interval: 1,
-      method: 'standard',
+      method: 'basic',
     },
     "hillshade-background": {
       visibility: false,
