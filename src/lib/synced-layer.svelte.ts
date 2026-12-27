@@ -49,6 +49,20 @@ export class MapLibreSyncedLayer<TSpec extends AnyLayerSpec> {
   }
 }
 
+// export class MapLibreDrivenSyncedLayer<TSpec extends AnyLayerSpec> {
+//   spec: TSpec;
+//   background?: Background = $state();
+// }
+
+
+
+// TODO: Generic type layers like this?
+// https://www.typescriptlang.org/docs/handbook/2/objects.html#generic-object-types
+// interface Layer<Type> {
+//   paint: Type;
+// }
+// let layer: Layer<hillshade> = { paint: {} };
+
 export type SyncedMapLibreLayerKey = `synced-maplibre-layer_${string}-${string}-${string}-${string}-${string}`;
 export type OverrideMapLibreLayerKey = `override-maplibre-layer_${string}-${string}-${string}-${string}-${string}`;
 
