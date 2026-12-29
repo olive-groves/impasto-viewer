@@ -13,7 +13,7 @@
 
     readonly aString: string;
 
-    partiallyDerivedObject: {readonly aSquared: number, readonly aHalf: number, optionalZ?: string};
+    readonly partiallyDerivedObject: {readonly aSquared: number, readonly aHalf: number, optionalZ?: string};
     existingObjectSpec:  {
       readonly becomesDerived: number,
     } & ExistingObjectSpec
@@ -22,7 +22,7 @@
   class DrivenExample implements DrivenExampleInterface {
     // To achieve driving AND overrideability, use inputs, setters, and getters so that
     // 'this.a' can be overridden via effect in override subclass constructors.
-    private inputs = $state({
+    readonly inputs = $state({
       a: 1,
     })
 
@@ -69,23 +69,19 @@
       this.base = base;
       this.override = new DrivenExample();
       this.overrides = $state(initialOverrides ?? {});
-      $effect(() => {this.override.a = this.overrides?.a ?? this.base.a})
+
+      // Instead of explicit override of each driving value like this...
+      // $effect(() => {this.override.a = this.overrides?.a ?? this.base.a})
+      //
+      // ...just loop over all the driving keys like this?
+      for (const key in base.inputs) {
+        // (How does DrivenExampleOverrider know that 'inputs' are the to override?)
+        // WARNING: Untested
+        // TODO: Fix typing error?
+        $effect(() => {this.override[key] = this.overrides?.[key] ?? this.base[key]})
+      }
     }
   }
-  // class ExampleOverrider extends Example {
-  //   readonly base: ExampleInterface;
-  //   readonly overridden: Partial<ExampleInterface>;
-
-  //   // Fragile! Someone might call this.a = X and expect the "X" to set to the override;
-  //   // we need to enforce they instead call this.overridden.a = X. How? Hmm...
-  //   constructor(base: Example, initialOverride?: Partial<ExampleInterface>) {
-  //     super();
-  //     this.base = base;
-  //     this.overridden = $state(initialOverride ?? {});
-  //     // Generic to any non-readonly attributes of base?
-  //     $effect(() => {this.a = this.overridden?.a ?? this.base.a})
-  //   }
-  // }
 
   const base = new DrivenExample();
   const overrides: DrivenExampleOverrider[] = $state([]);
@@ -96,7 +92,7 @@
   )
 </script>
 
-<h1>Override Example</h1>
+<h1>Reactive Driven Override Example</h1>
 
 <div>
   <h2>Base</h2>
