@@ -58,16 +58,16 @@
     }
   }
 
-  class DrivenExampleOverrider {
+  class DrivenExampleOverlay {
     private base: DrivenExample;
-    readonly override: DrivenExample;
+    readonly effective: DrivenExample;
 
     // Prevent re-assign of overrides because it is wholly initialized as state
     readonly overrides: Partial<DrivenExampleInterface>
 
     constructor(base: DrivenExample, initialOverrides?: Partial<DrivenExampleInterface>) {
       this.base = base;
-      this.override = new DrivenExample();
+      this.effective = new DrivenExample();
       this.overrides = $state(initialOverrides ?? {});
 
       // Instead of explicit override of each driving value like this...
@@ -75,20 +75,20 @@
       //
       // ...just loop over all the driving keys like this?
       for (const key in base.inputs) {
-        // (How does DrivenExampleOverrider know that 'inputs' are the to override?)
+        // (How does this know that 'inputs' are the keys to override?)
         // WARNING: Untested
         // TODO: Fix typing error?
-        $effect(() => {this.override[key] = this.overrides?.[key] ?? this.base[key]})
+        $effect(() => {this.effective[key] = this.overrides?.[key] ?? this.base[key]})
       }
     }
   }
 
   const base = new DrivenExample();
-  const overrides: DrivenExampleOverrider[] = $state([]);
-  overrides.push(
-    new DrivenExampleOverrider(base),
-    new DrivenExampleOverrider(base, {a: 10}),
-    new DrivenExampleOverrider(base, {a: 50}),
+  const overlays: DrivenExampleOverlay[] = $state([]);
+  overlays.push(
+    new DrivenExampleOverlay(base),
+    new DrivenExampleOverlay(base, {a: 10}),
+    new DrivenExampleOverlay(base, {a: 50}),
   )
 </script>
 
@@ -109,15 +109,15 @@
 </div>
 
 
-<h2>Overrides</h2>
+<h2>Overlays and their overrides</h2>
 <div style:display=flex style:flex-wrap=wrap style:background="alpha(from CanvasText / 10%)">
-  {#each overrides as override, i}
+  {#each overlays as override, i}
     <div style:flex="1 1 0px" style:border-top="alpha(from CanvasText / 50%)">
       <h3>{i}</h3>
       <div>
         a
         <div>
-          a² {override.override.partiallyDerivedObject.aSquared}
+          a² {override.effective.partiallyDerivedObject.aSquared}
         </div>
         <label style:display=block>
           <!-- If checked, instance the key in .overrides using the value from the base, then reveal an input to change it -->
