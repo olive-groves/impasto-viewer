@@ -18,7 +18,7 @@
   const syncedTerraDrawModeManager = getSyncedTerraDrawModeManagerContext();
 
   import mergeDeep from '$lib/utils/merge-deep';
-  import { ColorRelief } from '$lib/ColorRelief.svelte';
+  import ColorRelief from '$lib/v0.7/ColorRelief.svelte';
   import Colorbar from '$lib/Colorbar.svelte';
   import ScaleBar from '$lib/ScaleBar.svelte';
   import DualRangeInput from '$lib/DualRangeInput.svelte';

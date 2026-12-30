@@ -21,7 +21,7 @@
 
   import { ViewerData } from './ViewerClasses.svelte';
   import DualRangeInput from '../DualRangeInput.svelte';
-  import { ColorRelief, COLORMAPS } from '../ColorRelief.svelte.js';
+  import ColorRelief from './ColorRelief.svelte.js';
 
   import Minimap from '$lib/mapboxgl-minimap.js';
   import ScaleBar from '../ScaleBar.svelte';
