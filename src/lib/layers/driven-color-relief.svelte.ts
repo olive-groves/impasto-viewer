@@ -74,7 +74,7 @@ export class ColorScheme implements IColorScheme, IOverlayable<ColorSchemeConfig
   colorStops = $derived.by(() => {
     // TODO: Consider implementing richer config for discrete colormaps, NaN cutoffs?
     const n = this.colormap.length;
-    const slope = (this.min + this.range) / (n - 1);
+    const slope = this.range / (n - 1);
     return this.colormap.map((color, i) => ({ color, stop: slope * i + this.min }));
   });
 }
