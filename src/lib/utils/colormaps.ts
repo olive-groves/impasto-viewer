@@ -1,7 +1,7 @@
 // Breakpoints reduced in number improve performance.
 // To parameterize, consider full LUTs with a means to reduce to n=8, n=5, etc.
 // If n larger than LUT.length, floor to the length
-const COLORMAPS = {  // Lowercase key, colors from low to high
+const COLORMAPS: Record<string, string[]> = {  // Lowercase key, colors from low to high
 	viridis: [  // https://hauselin.github.io/colorpalettejs/
 		"#440154","#46327e","#365c8d","#277f8e","#1fa187","#4ac16d","#a0da39","#fde725"
 	],
