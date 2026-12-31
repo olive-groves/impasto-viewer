@@ -1,16 +1,16 @@
 // Driven color relief layer for MapLibre GL
 // Inputs:
 // - colormap
-// - lower / min
-// - upper / max
+// - min
+// - range
 // Output:
 // - minimum effective maplibre color-relief layer properties (paint et al.)
 
 // Reactive override for that driven layer
 // Overrides of the color relief inputs:
 // - colormap override (full raw object, not individual breakpoints...?)
-// - lower / min
-// - upper / max
+// - min
+// - range
 // Output:
 // - overridden minimum effective maplibre color-relief layer properties
 
@@ -22,11 +22,10 @@ type Stop = number;
 type ColorStop = { color: Color, stop: Stop };
 
 /** Parameters that describe an array of colorstops */
-
 interface ColorSchemeConfig {
   colormap: Color[];
   min: Stop;
-  max: Stop;
+  range: Stop;  // FIXME: Range isn't really a Stop, it's the difference of two Stops
   // interpolation: "linear" / "discrete" / "continuous"
 }
 interface IColorScheme extends ColorSchemeConfig {
@@ -64,18 +63,18 @@ export class ColorScheme implements IColorScheme, IOverlayable<ColorSchemeConfig
     this.config.min = value;
   }
 
-  get max() {
-    return this.config.max;
+  get range() {
+    return this.config.range;
   }
-  set max(value) {
-    this.config.max = value;
+  set range(value) {
+    this.config.range = value;
   }
 
   /** Linearly interpolate stops between min and max */
   colorStops = $derived.by(() => {
     // TODO: Consider implementing richer config for discrete colormaps, NaN cutoffs?
     const n = this.colormap.length;
-    const slope = (this.max - this.min) / (n - 1);
+    const slope = (this.min + this.range) / (n - 1);
     return this.colormap.map((color, i) => ({ color, stop: slope * i + this.min }));
   });
 }

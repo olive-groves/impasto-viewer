@@ -9,7 +9,7 @@
     // svelte-ignore state_referenced_locally
     colormap,
     min: 20,
-    max: 400,
+    range: 400,
   });
   $effect(() => {scheme.colormap = colormap})
 </script>
@@ -29,32 +29,13 @@
     </label>
     <label style:display=flex>
       min
-      <input
-        type=range
-        min=0
-        max=1000
-        bind:value={
-          () => scheme.min,
-          (v) => {
-            scheme.max = v + (scheme.max - scheme.min);
-            scheme.min = v;
-          }
-        }
-        />
+      <input type=range min=0 max=1000 bind:value={scheme.min} />
       {scheme.min}
     </label>
     <label style:display=flex>
       range
-      <input
-        type=range
-        min=1
-        max=1000
-        bind:value={
-          () => (scheme.max - scheme.min),
-          (v) => (scheme.max = scheme.min + v)
-        }
-        />
-      {scheme.max - scheme.min} (max: {scheme.max})
+      <input type=range min=1 max=1000 bind:value={scheme.range} />
+      {scheme.range} (max: {scheme.min + scheme.range})
     </label>
   </div>
 
@@ -68,7 +49,7 @@
     <div
       style:background={color}
       style:border-top={`1px solid oklch(from ${color} calc(l + 0.1) c h)`}
-      style:height={`${(scheme.max - scheme.min)/(scheme.colorStops.length - 1)}px`}
+      style:height={`${(scheme.range)/(scheme.colorStops.length - 1)}px`}
       style:overflow=hidden
       >
       {stop} {color}
