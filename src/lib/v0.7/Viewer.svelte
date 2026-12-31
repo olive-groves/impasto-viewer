@@ -26,6 +26,7 @@
   import Minimap from '$lib/mapboxgl-minimap.js';
   import ScaleBar from '../ScaleBar.svelte';
   import Colorbar from '../Colorbar.svelte';
+  import COLORMAPS from '$lib/utils/colormaps';
 
   const myUnderzoom = new Underzoom(maplibregl, {extendPan: 1.0});
   // function identityTransformConstrain(lngLat, zoom) {

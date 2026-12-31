@@ -76,9 +76,8 @@
       // ...just loop over all the driving keys like this?
       for (const key in base.inputs) {
         // (How does this know that 'inputs' are the keys to override?)
-        // WARNING: Untested
-        // TODO: Fix typing error?
-        $effect(() => {this.effective[key] = this.overrides?.[key] ?? this.base[key]})
+        // Answer: Make Overlayable, Overlay interfaces
+        $effect(() => {this.effective.inputs[key] = this.overrides?.[key] ?? this.base[key]})
       }
     }
   }

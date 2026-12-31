@@ -22,33 +22,32 @@ type Stop = number;
 type ColorStop = { color: Color, stop: Stop };
 
 /** Parameters that describe an array of colorstops */
-interface IColorScheme {
-  colormap: Color[];
-  min: Stop;
-  max: Stop;
-  // interpolation: "linear" / "discrete" / "continuous"
-
-  readonly colorStops: ColorStop[];
-}
 
 interface ColorSchemeConfig {
   colormap: Color[];
   min: Stop;
   max: Stop;
+  // interpolation: "linear" / "discrete" / "continuous"
+}
+interface IColorScheme extends ColorSchemeConfig {
+  readonly colorStops: ColorStop[];
 }
 
-// To achieve driving AND overrideability, use inputs, setters, and getters so that
-// 'this.a' can be overridden via effect in override subclass constructors.
-interface DrivenOverrideable<TConfig> {
+// To achieve driving AND overrideability, use a readonly state config whose props can
+// be set, and expose them via getters and setters for consumers
+interface IOverlayable<TConfig> {
   readonly config: TConfig;
 }
+interface IOverlay<T extends IOverlayable<unknown>> {
+  readonly overrides: Partial<T["config"]>;
+  readonly effective: T;
+}
 
-export class ColorScheme implements IColorScheme, DrivenOverrideable<ColorSchemeConfig> {
+export class ColorScheme implements IColorScheme, IOverlayable<ColorSchemeConfig> {
   readonly config: ColorSchemeConfig;
 
   constructor(config: ColorSchemeConfig) {
     this.config = $state(config);
-    Object.assign(this, config);
   }
 
   get colormap() {
@@ -79,6 +78,28 @@ export class ColorScheme implements IColorScheme, DrivenOverrideable<ColorScheme
     const slope = (this.max - this.min) / (n - 1);
     return this.colormap.map((color, i) => ({ color, stop: slope * i + this.min }));
   });
+}
+
+export class ColorSchemeOverlay implements IOverlay<ColorScheme> {
+  readonly overrides;
+  readonly effective;
+
+  readonly #base;
+
+  constructor(base: ColorScheme, overrides?: Partial<ColorScheme["config"]>) {
+    this.#base = base;
+    // I don't like that we know base.config is state here.
+    this.effective = new ColorScheme($state.snapshot(base.config));
+    this.overrides = $state(overrides ?? {});
+
+    const bind = <K extends keyof ColorScheme["config"]>(key: K) => {
+      $effect(() => {this.effective.config[key] = this.overrides[key] ?? this.#base.config[key]});
+    };
+
+    for (const k in base.config) {
+      bind(k as keyof ColorScheme["config"]);
+    }
+  }
 }
 
 // MapLibre needs a flat array of colorstops that we'll handle later

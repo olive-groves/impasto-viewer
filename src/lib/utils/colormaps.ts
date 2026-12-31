@@ -29,6 +29,9 @@ const COLORMAPS: Record<string, string[]> = {  // Lowercase key, colors from low
   viridis2: [
     "#440154", "#fde725",
   ],
+  turbo: [  // https://github.com/cleterrier/ChrisLUTs, simplified to n=8
+    "#30123b", "#4776ee", "#1bd0d5", "#61fc6c", "#d2e935", "#fe9b2d", "#da3907", "#7a0403"
+  ],
 };
 
 export default COLORMAPS
